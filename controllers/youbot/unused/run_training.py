@@ -1,3 +1,36 @@
+def compute_desired_motion_former(obj_position):
+    # Webots Camera: x=right, y=up, z=back (positive towards camera)
+    # The object is usually at negative z relative to camera
+    
+    # 1. Fix Coordinates
+    forward_dist = abs(obj_position[2]) # Depth
+    side_offset = obj_position[0]       # Left/Right deviation
+
+    k_turn = 3.0
+    k_forward = 0.6
+    MAX_VX = 0.4
+    MAX_OMEGA = 2.5
+    STOP_DISTANCE = 0.30
+
+    # 2. Fix Steering (Turn opposite to the offset to center it)
+    # If object is at x=0.5 (Right), we need to turn Right (negative omega)
+    # The original code: desired_omega = -k_turn * side
+    # If side is positive (Right), omega is negative (Turn Right). This is actually CORRECT.
+    desired_omega = -k_turn * side_offset
+    desired_omega = max(-MAX_OMEGA, min(desired_omega, MAX_OMEGA))
+
+    # 3. Fix Forward Motion
+    # We want to stop at STOP_DISTANCE. 
+    error_dist = forward_dist - STOP_DISTANCE
+    
+    if error_dist > 0:
+        desired_vx = k_forward * error_dist
+        desired_vx = min(desired_vx, MAX_VX)
+    else:
+        desired_vx = 0.0
+
+    return desired_vx, desired_omega
+
     def run_training(self):
         print("=== DATA COLLECTION MODE ===")
 

@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import os
 import time
-from utils import is_cube_visually_visible
+# from utils import is_cube_visually_visible
 
 class TrainingBotController:
     def __init__(self):

@@ -28,13 +28,11 @@ class CnnCubePresenceAndColor(Vision):
             )
         ])
 
-        # 4. Load label mapping if available
         if class_map_path:
             with open(class_map_path) as f:
                 self.class_to_idx = json.load(f)
             self.idx_to_class = {v: k for k, v in self.class_to_idx.items()}
         else:
-            # fallback (only if you know the order!)
             self.idx_to_class = {
                 0: "blue",
                 1: "green",
@@ -45,7 +43,6 @@ class CnnCubePresenceAndColor(Vision):
         self._closest_cube_color = None
 
     def perceive(self, image):
-        # image: numpy (H, W, C), uint8, RGB, 32x32
         input_tensor = self.inference_transform(image).unsqueeze(0)
 
         with torch.no_grad():

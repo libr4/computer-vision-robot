@@ -37,7 +37,7 @@ def calculate_fuzzy_control_former(l_min, f_min, r_min):
     # --- Linear Velocity (vx) ---
     # Rule: IF Front is Near THEN Speed is 0.05
     # Rule: IF Front is Safe THEN Speed is 0.4
-    vx_num = (f_near * 0.05) + (f_safe * 0.4) + (f_very_near * 0.0)
+    vx_num = (f_near * 0.15) + (f_safe * 0.4) + (f_very_near * 0.0)
     vx_den = f_near + f_safe + f_very_near
     vx = vx_num / vx_den if vx_den > 0 else 0.2
 
@@ -48,7 +48,7 @@ def calculate_fuzzy_control_former(l_min, f_min, r_min):
     # Rule: IF Left is Near THEN Turn Right (-1.0)
     # Rule: IF Right is Near THEN Turn Left (1.0)
     # Rule: IF Front is Near THEN Turn Right (Emergency)
-    steer_num = (l_near * -1.5) + (r_near * 1.5) + (f_near * -1.2) + (f_very_near * -2.0)
+    steer_num = (l_near * -2.0) + (r_near * 2.0) + (f_near * -2.2) + (f_very_near * -3.0)
     # steer_num = (l_near * -0.6) + (r_near * 0.6) + (f_near * -0.5) + (f_very_near * -2.0)
     # steer_num = (l_near * -2.0) + (r_near * 2.0) + (f_near * 2.2) + (f_very_near * 3.0)
     # steer_den = l_near + r_near + f_near + f_very_near
@@ -82,11 +82,11 @@ def calculate_fuzzy_control(l_min, f_min, r_min, desired_vx=0.0, desired_omega=0
 
     # l_near = fuzzy_membership(l_min, 0.0, 0.2, 0.6)
     # r_near = fuzzy_membership(r_min, 0.0, 0.2, 0.6)
-    l_near = fuzzy_membership(l_min, 0.0, 0.05, 0.6)
-    r_near = fuzzy_membership(r_min, 0.0, 0.05, 0.6)
+    l_near = fuzzy_membership(l_min, 0.0, 0.2, 0.6)
+    r_near = fuzzy_membership(r_min, 0.0, 0.2, 0.6)
 
     # --- FUZZY INFERENCE (as before) ---
-    vx_num = (f_near * 0.05) + (f_safe * 0.4) + (f_very_near * 0.0)
+    vx_num = (f_near * 0.2) + (f_safe * 0.6) + (f_very_near * 0.0)
     vx_den = f_near + f_safe + f_very_near
     vx_safe = vx_num / vx_den if vx_den > 0 else 0.2
 
@@ -111,7 +111,7 @@ def calculate_fuzzy_control(l_min, f_min, r_min, desired_vx=0.0, desired_omega=0
     # This slows the robot proportionally to turn intensity.
     # Tweak OMEGA_CAP and TURN_SLOW_FACTOR to taste.
     OMEGA_CAP = 2.0
-    TURN_SLOW_FACTOR = 0.8  # maximum fractional speed reduction at the largest turn
+    TURN_SLOW_FACTOR = 0.1  # maximum fractional speed reduction at the largest turn
 
     turn_ratio = min(abs(omega_final) / OMEGA_CAP, 1.0)
     vx_final = vx_final * (1.0 - TURN_SLOW_FACTOR * turn_ratio)
